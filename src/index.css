@@ -1,0 +1,302 @@
+/* ===========================================================
+   Cadastro de Contatos — folha de estilos
+   Direção: "ficha de caderno de endereços"
+   Paleta sóbria off-white frio + azul-tinta como acento
+   =========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --tinta:        #1d3a8a;   /* azul-tinta, acento principal */
+  --tinta-escura: #142a66;
+  --papel:        #f5f4ef;   /* off-white frio (fundo) */
+  --carta:        #ffffff;   /* fichas */
+  --grafite:      #1c1c1e;   /* texto principal */
+  --cinza:        #6b6b73;   /* texto secundário */
+  --linha:        #e3e1d8;   /* divisórias */
+  --perigo:       #b3261e;   /* ações destrutivas */
+  --sucesso:      #1d7a4d;
+  --raio:         14px;
+  --sombra:       0 1px 2px rgba(20,20,30,.04), 0 8px 24px rgba(20,20,30,.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--papel);
+  color: var(--grafite);
+  line-height: 1.5;
+  min-height: 100vh;
+  /* leve textura de grade, como papel pautado */
+  background-image:
+    linear-gradient(rgba(29,58,138,.025) 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+
+.app {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--grafite);
+  padding-bottom: 16px;
+  margin-bottom: 36px;
+}
+.cabecalho .titulo {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+.cabecalho .subtitulo {
+  color: var(--cinza);
+  font-size: .95rem;
+  margin-top: 4px;
+}
+.contador {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  color: var(--tinta);
+  line-height: 1;
+  white-space: nowrap;
+}
+.contador span {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--cinza);
+  text-align: right;
+}
+
+/* ---------- Layout em duas colunas ---------- */
+.conteudo {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .conteudo { grid-template-columns: 1fr; }
+}
+
+/* ---------- Formulário ---------- */
+.formulario {
+  background: var(--carta);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: var(--sombra);
+  position: sticky;
+  top: 24px;
+}
+.formulario h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.formulario .dica {
+  color: var(--cinza);
+  font-size: .85rem;
+  margin-bottom: 20px;
+}
+.campo { margin-bottom: 16px; }
+.campo label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--cinza);
+  margin-bottom: 6px;
+}
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: .95rem;
+  color: var(--grafite);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 3px rgba(29,58,138,.12);
+}
+.campo .erro {
+  color: var(--perigo);
+  font-size: .8rem;
+  margin-top: 4px;
+}
+
+.botoes { display: flex; gap: 10px; margin-top: 4px; }
+button {
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  transition: background .15s, transform .05s, opacity .15s;
+}
+button:active { transform: translateY(1px); }
+.btn-primario {
+  background: var(--tinta);
+  color: #fff;
+  flex: 1;
+}
+.btn-primario:hover { background: var(--tinta-escura); }
+.btn-primario:disabled { opacity: .55; cursor: not-allowed; }
+.btn-secundario {
+  background: transparent;
+  color: var(--cinza);
+  border: 1px solid var(--linha);
+}
+.btn-secundario:hover { border-color: var(--cinza); color: var(--grafite); }
+
+/* ---------- Lista de contatos ---------- */
+.lista-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.lista-cabecalho h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.busca {
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: .88rem;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--carta);
+  width: 200px;
+  max-width: 45%;
+}
+.busca:focus { outline: none; border-color: var(--tinta); }
+
+.fichas { display: flex; flex-direction: column; gap: 10px; }
+
+.ficha {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--carta);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+  box-shadow: var(--sombra);
+  animation: surgir .25s ease both;
+}
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  user-select: none;
+}
+
+.ficha .info { min-width: 0; }
+.ficha .nome {
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: .68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(29,58,138,.1);
+  color: var(--tinta);
+}
+.ficha .detalhe {
+  color: var(--cinza);
+  font-size: .85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ficha .acoes { display: flex; gap: 6px; }
+.icone-btn {
+  background: transparent;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--cinza);
+}
+.icone-btn:hover { border-color: var(--tinta); color: var(--tinta); }
+.icone-btn.del:hover { border-color: var(--perigo); color: var(--perigo); }
+
+/* ---------- Estados (vazio, carregando, erro) ---------- */
+.estado {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--cinza);
+  border: 1px dashed var(--linha);
+  border-radius: var(--raio);
+  background: rgba(255,255,255,.5);
+}
+.estado strong { color: var(--grafite); display: block; margin-bottom: 4px; font-size: 1.05rem; }
+.estado.erro { border-color: var(--perigo); color: var(--perigo); }
+
+.aviso {
+  font-size: .85rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.aviso.ok  { background: rgba(29,122,77,.1);  color: var(--sucesso); }
+.aviso.bad { background: rgba(179,38,30,.08);  color: var(--perigo); }
+
+.rodape {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+  color: var(--cinza);
+  font-size: .8rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .ficha { animation: none !important; transition: none !important; }
+}

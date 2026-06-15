@@ -1,0 +1,25 @@
+{
+  "contatos": [
+    {
+      "id": "1",
+      "nome": "Ana Beatriz Lima",
+      "email": "ana.lima@email.com",
+      "telefone": "(42) 99812-3344",
+      "categoria": "Trabalho"
+    },
+    {
+      "id": "2",
+      "nome": "Carlos Eduardo Souza",
+      "email": "cadu.souza@email.com",
+      "telefone": "(42) 99745-1020",
+      "categoria": "Família"
+    },
+    {
+      "id": "3",
+      "nome": "Mariana Petró",
+      "email": "mari.petro@email.com",
+      "telefone": "(41) 99988-7766",
+      "categoria": "Amigos"
+    }
+  ]
+}
